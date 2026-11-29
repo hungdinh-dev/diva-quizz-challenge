@@ -111,7 +111,7 @@ export const quizService = {
       (u) => u.employee_code.toUpperCase() === employeeCode.trim().toUpperCase() && u.is_active
     )
     if (!user) {
-      return { ok: false, error: 'Mã nhân viên không tồn tại hoặc chưa được kích hoạt (VD thử: MMV0101).' }
+      return { ok: false, error: 'Mã nhân viên không tồn tại hoặc chưa được kích hoạt.' }
     }
     if (user.verify_pin && user.verify_pin !== pin?.trim()) {
       return { ok: false, error: 'Mã xác nhận chưa chính xác.' }

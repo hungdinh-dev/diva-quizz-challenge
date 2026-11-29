@@ -160,9 +160,9 @@ export const QuizPage: React.FC = () => {
   const currentQuestion = questions[currentIndex]
 
 
-  const handleVerifyEmployee = async (codeOverride?: string) => {
+  const handleVerifyEmployee = async () => {
     if (verifying) return
-    const targetCode = (codeOverride ?? employeeCode).trim()
+    const targetCode = employeeCode.trim()
     if (!targetCode) {
       setAuthError(t('Vui lòng nhập mã nhân viên.', 'Enter your employee ID.'))
       return
@@ -421,7 +421,7 @@ export const QuizPage: React.FC = () => {
                   <div className="dv-field">
                     <IdCard aria-hidden />
                     <input id="emp-code" className="dv-input" value={employeeCode} autoComplete="off" autoCapitalize="characters"
-                      spellCheck={false} placeholder={t('Ví dụ: MMV0101', 'e.g. MMV0101')} aria-invalid={showError}
+                      spellCheck={false} aria-invalid={showError}
                       aria-describedby={showError ? 'emp-error' : undefined}
                       onChange={(event) => { setEmployeeCode(event.target.value); if (authError) setAuthError(null) }} />
                   </div>
@@ -432,15 +432,6 @@ export const QuizPage: React.FC = () => {
                     {verifying ? t('Đang kiểm tra…', 'Checking…') : t('Tiếp tục', 'Continue')}
                     {!verifying && <ArrowRight className="h-5 w-5" aria-hidden />}
                   </button>
-                  {quizService.isDemoAvailable() && (
-                    <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs font-semibold text-[color:var(--dv-ink-soft)]">
-                      <span>{t('Mã dùng thử:', 'Demo IDs:')}</span>
-                      {['MMV0101', 'MMV0102', 'MMV0202'].map((code) => (
-                        <button key={code} type="button" className="dv-demo-chip"
-                          onClick={() => { setEmployeeCode(code); void handleVerifyEmployee(code) }}>{code}</button>
-                      ))}
-                    </div>
-                  )}
                 </form>
               </>
             ) : (
@@ -642,9 +633,6 @@ export const QuizPage: React.FC = () => {
                 <p className="mt-1.5 text-[0.95rem] font-semibold">
                   {t('Đáp án đúng', 'Correct answer')}: <span className="font-extrabold">{correctLabels.join(' · ')}</span>
                 </p>
-              )}
-              {locale === 'vi' && graded.stage === 'CONNECT' && graded.explanation && (
-                <p className="mt-1.5 text-sm leading-relaxed">{graded.explanation}</p>
               )}
             </div>
           </section>

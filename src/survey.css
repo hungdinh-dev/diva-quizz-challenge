@@ -268,16 +268,6 @@
   font-weight: 800;
 }
 
-.dv-demo-chip {
-  padding: .2rem .55rem;
-  border: 1.5px solid var(--dv-ink);
-  border-radius: .5rem;
-  background: #fff;
-  font-size: .75rem;
-  font-weight: 700;
-}
-.dv-demo-chip:hover { background: var(--dv-yellow); }
-
 /* ---------- Stage intro ---------- */
 .dv-stage {
   position: relative;

@@ -157,11 +157,6 @@ export const ResultReview: React.FC<ResultReviewProps> = ({
                           <span className="font-semibold text-[color:var(--dv-ok)]">{item.correct_answer.map((k) => optionLabel(item.options_json, k)).join(' · ')}</span></span>
                       </p>
                     )}
-                    {locale === 'vi' && item.explanation && (
-                      <p className="rounded-xl border-2 border-[#e9c96b] bg-[#fff7d6] px-3 py-2 leading-relaxed">
-                        <span className="font-extrabold">💡 Giải thích: </span>{item.explanation}
-                      </p>
-                    )}
                   </div>
                 </details>
               )
