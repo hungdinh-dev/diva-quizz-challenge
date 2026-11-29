@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { Award, Check, CheckCircle2, ChevronDown, Clock, Home, X, XCircle } from 'lucide-react'
+import { Check, CheckCircle2, ChevronDown, Clock, Home, X, XCircle } from 'lucide-react'
 import { DivaMascot } from '@/components/diva/DivaMascot'
 import type { Stage, SubmitQuizResponse } from '@/types/quiz'
 import { useI18n } from '@/lib/i18n'
@@ -30,11 +30,9 @@ export const ResultReview: React.FC<ResultReviewProps> = ({
   const [filterMode, setFilterMode] = useState<'all' | 'wrong'>('all')
   const pct = result.total > 0 ? Math.round((result.score / result.total) * 100) : 0
   const pose = pct >= 85 ? 'cheering' : pct >= 60 ? 'excited' : 'determined'
-  const headline = pct >= 85
+  const headline = result.total > 0 && result.score === result.total
     ? t('Xuất sắc! Bạn là Vision Explorer thực thụ!', 'Outstanding! A true Vision Explorer!')
-    : pct >= 60
-      ? t('Làm tốt lắm! Bạn đã hiểu rõ Vision 2035.', 'Well done! You know Vision 2035 well.')
-      : t('Cảm ơn bạn đã hoàn thành hành trình!', 'Thanks for completing the journey!')
+    : t('Cảm ơn bạn đã tham gia! Cùng cố gắng hơn ở những lần tiếp theo nhé!', 'Thanks for taking part! Let’s keep learning and do even better next time!')
 
   const stageTotals = useMemo(() => {
     const totals: Record<Stage, number> = { LOOK: 0, THINK: 0, CONNECT: 0 }
@@ -81,11 +79,6 @@ export const ResultReview: React.FC<ResultReviewProps> = ({
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
               <span className="dv-fact !border-white/40"><Clock aria-hidden className="!text-diva-yellow" />{durationText}</span>
-              {result.is_valid_for_award ? (
-                <span className="dv-fact !border-white/40"><Award aria-hidden className="!text-diva-yellow" />{t('Hợp lệ xét giải Champion & Engagement', 'Eligible for Champion & Engagement awards')}</span>
-              ) : (
-                <span className="dv-fact !border-white/40">{locale === 'vi' && result.invalid_reason ? result.invalid_reason : t('Không tính giải thưởng', 'Not eligible for awards')}</span>
-              )}
             </div>
           </div>
         </div>

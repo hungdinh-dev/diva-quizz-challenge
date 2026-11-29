@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 const theme = [60, 64, 67, 64, 62, 65, 69, 65, 64, 67, 71, 67, 62, 65, 67, 59]
 const beat = 0.34
@@ -16,12 +16,12 @@ function note(context: AudioContext, output: AudioNode, key: number, when: numbe
   oscillator.stop(when + duration)
 }
 
-export function useQuizAudio(playing: boolean) {
+export function useQuizAudio() {
   const [enabled, setEnabled] = useState(() => localStorage.getItem('diva-audio') !== 'off')
   const audio = useRef<AudioContext | null>(null)
   const [ready, setReady] = useState(false)
 
-  const activate = () => {
+  const activate = useCallback(() => {
     try {
       audio.current ??= new AudioContext()
       if (audio.current.state === 'running') setReady(true)
@@ -30,22 +30,33 @@ export function useQuizAudio(playing: boolean) {
     } catch {
       return null
     }
-  }
+  }, [])
 
   useEffect(() => {
     if (!enabled) return
     const onClick = (event: MouseEvent) => {
-      if (!(event.target instanceof Element) || !event.target.closest('button:not(:disabled), a, select')) return
+      if (!(event.target instanceof Element) || event.target.closest('[data-quiz-audio-toggle]')) return
       const context = activate()
-      if (context) note(context, context.destination, 82, context.currentTime + 0.015, 0.08, 0.07)
+      if (context && event.target.closest('button:not(:disabled), a, select')) {
+        note(context, context.destination, 82, context.currentTime + 0.015, 0.08, 0.07)
+      }
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.repeat || (event.key !== 'Enter' && event.key !== ' ')) return
+      if (event.target instanceof Element && event.target.closest('[data-quiz-audio-toggle]')) return
+      activate()
     }
     document.addEventListener('click', onClick, true)
-    return () => document.removeEventListener('click', onClick, true)
-  }, [enabled])
+    document.addEventListener('keydown', onKeyDown, true)
+    return () => {
+      document.removeEventListener('click', onClick, true)
+      document.removeEventListener('keydown', onKeyDown, true)
+    }
+  }, [activate, enabled])
 
   useEffect(() => {
     const context = audio.current
-    if (!enabled || !playing || !ready || !context) return
+    if (!enabled || !ready || !context) return
     const output = context.createGain()
     output.gain.value = 0.42
     output.connect(context.destination)
@@ -72,7 +83,7 @@ export function useQuizAudio(playing: boolean) {
       output.gain.value = 0
       output.disconnect()
     }
-  }, [enabled, playing, ready])
+  }, [enabled, ready])
 
   useEffect(() => () => {
     const context = audio.current

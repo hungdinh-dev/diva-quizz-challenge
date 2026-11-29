@@ -282,6 +282,17 @@ export function loadDemoDb(): DemoDatabase {
     db.questions = visionQuestions.map((question) => {
       const saved = existing.get(question.question_code)
       if (!saved) return question
+      if (saved.question_code === 'V2035-09') {
+        return {
+          ...saved,
+          options_json: saved.options_json.map((option) => option.key === 'B'
+            ? { ...option, text: option.text.replace('không cần hỗ trợ từ Nhật.', 'không cần hỗ trợ từ người Nhật.') }
+            : option),
+          explanation: saved.explanation
+            ?.replace('không cần hỗ trợ từ Nhật.', 'không cần hỗ trợ từ người Nhật.')
+            .replace('người Nhật.”.', 'người Nhật.”'),
+        }
+      }
       if (saved.question_code !== 'V2035-04') return saved
       return { ...saved, options_json: saved.options_json.map((option) => option.key === 'C'
         ? { ...option, imageUrl: '/assets/vision2035/4.C.webp' } : option) }

@@ -113,8 +113,8 @@
   overflow: hidden;
   color: var(--dv-ink);
   background:
-    repeating-radial-gradient(circle at 34% 50%, rgba(255, 255, 255, .05) 0 2px, transparent 2px 70px),
-    radial-gradient(circle at 34% 50%, #b3151b 0%, #8a0c11 40%, #4d0407 100%);
+    linear-gradient(180deg, #460406b3, transparent 32%, #46040640 58%, #460406d9),
+    #7a090c url('/assets/vision2035/background.webp') 76% center / cover no-repeat;
 }
 .dv-welcome-top {
   display: flex;
@@ -133,18 +133,19 @@
   margin: auto;
   padding: 1rem 0 3.5rem;
 }
-.dv-welcome-art { position: relative; }
+.dv-welcome-art { position: relative; aspect-ratio: 1.5; }
 .dv-welcome-art img {
+  position: absolute;
   display: block;
-  width: 100%;
   height: auto;
-  border: 3px solid var(--dv-ink);
-  border-radius: 1.75rem;
-  box-shadow: 0 9px 0 var(--dv-ink), 0 30px 60px rgba(30, 0, 0, .45);
-  transform: rotate(-1.2deg);
+  filter: drop-shadow(0 .5rem .7rem #44000066);
   user-select: none;
 }
+.dv-welcome-logo { top: 3%; left: 52%; width: 29%; }
+.dv-welcome-title { top: 24%; right: 0; width: 71%; }
+.dv-welcome-mascot { bottom: 0; left: 0; width: 42%; }
 .dv-welcome-card { padding: clamp(1.4rem, 3vw, 2rem); box-shadow: 0 8px 0 var(--dv-ink), 0 30px 60px rgba(40, 0, 0, .35); }
+.dv-welcome-start { padding: .65rem .75rem; line-height: 1.15; white-space: normal; }
 .dv-welcome-footer {
   width: min(100% - 2rem, 78rem);
   margin: 0 auto;
@@ -715,11 +716,12 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1023px) {
-  .dv-welcome-main { grid-template-columns: 1fr; gap: 0; padding-top: 3.6rem; max-width: 34rem; }
-  .dv-welcome-top { position: absolute; inset: 0 0 auto; z-index: 2; width: auto; padding: .75rem 1rem 0; }
-  .dv-welcome-art { margin: 0 -1rem; }
-  .dv-welcome-art img { border: 0; border-radius: 0; box-shadow: none; transform: none; }
-  .dv-welcome-card { position: relative; margin-top: -2.5rem; }
+  .dv-welcome { background-position: 54% top; background-size: auto, auto max(100%, 46rem); }
+  .dv-welcome-main { grid-template-columns: minmax(0, 1fr); gap: .85rem; padding-top: .75rem; max-width: 34rem; }
+  .dv-welcome-top { padding-top: .75rem; }
+  .dv-welcome-art { aspect-ratio: 1.7; }
+  .dv-welcome-title { width: 69%; }
+  .dv-welcome-mascot { width: 39%; }
   .dv-welcome-footer { text-align: center; }
 }
 @media (max-width: 767px) {

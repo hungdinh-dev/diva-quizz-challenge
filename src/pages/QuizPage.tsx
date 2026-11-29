@@ -91,11 +91,11 @@ export const QuizPage: React.FC = () => {
   const [elapsedSec, setElapsedSec] = useState(0)
   const [submitting, setSubmitting] = useState(false)
   const [submitResult, setSubmitResult] = useState<SubmitQuizResponse | null>(null)
-  const audio = useQuizAudio(screen === 'stage_intro' || screen === 'playing')
+  const audio = useQuizAudio()
   const controls = (
     <div className="flex items-center gap-2">
       <LanguageToggle className="dv-pill-control" />
-      <button type="button" aria-pressed={audio.enabled} onClick={audio.toggle}
+      <button type="button" data-quiz-audio-toggle aria-pressed={audio.enabled} onClick={audio.toggle}
         aria-label={audio.enabled ? t('Tắt âm thanh', 'Mute sound') : t('Bật âm thanh', 'Unmute sound')}
         className="dv-icon-btn">
         {audio.enabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
@@ -380,7 +380,9 @@ export const QuizPage: React.FC = () => {
         <div className="dv-welcome-top">{controls}</div>
         <div className="dv-welcome-main">
           <div className="dv-welcome-art dv-enter">
-            <img src="/assets/vision2035/background.webp" alt="DiVA Vision Explorer" draggable={false} />
+            <img className="dv-welcome-logo" src="/assets/vision2035/welcome-logo.webp" alt="" draggable={false} />
+            <img className="dv-welcome-title" src="/assets/vision2035/welcome-title.webp" alt="DiVA Vision Explorer" draggable={false} />
+            <img className="dv-welcome-mascot" src="/assets/vision2035/welcome-mascot.webp" alt="" draggable={false} />
           </div>
 
           <section className="dv-card dv-welcome-card dv-enter-2" aria-labelledby="welcome-title">
@@ -469,9 +471,9 @@ export const QuizPage: React.FC = () => {
                       <li>{t('Bấm “Xác nhận” để xem đúng / sai ngay', 'Press “Check answer” to see the result instantly')}</li>
                       <li>{t('Đáp án đã xác nhận không thể sửa lại', 'Confirmed answers can’t be changed')}</li>
                     </ol>
-                    <button type="button" className="dv-btn dv-btn-block dv-btn-lg mt-5" disabled={verifying} onClick={handleStartQuiz}>
-                      <Play className="h-5 w-5 fill-current" aria-hidden />
-                      {verifying ? t('Đang chuẩn bị…', 'Preparing…') : hasInProgress ? t('Tiếp tục bài đang làm', 'Resume survey') : t('Bắt đầu khảo sát', 'Start survey')}
+                    <button type="button" className="dv-btn dv-btn-block dv-btn-lg dv-welcome-start mt-5" disabled={verifying} onClick={handleStartQuiz}>
+                      <Play className="h-5 w-5 shrink-0 fill-current" aria-hidden />
+                      {verifying ? t('Đang chuẩn bị…', 'Preparing…') : hasInProgress ? t('Tiếp tục bài đang làm', 'Resume survey') : t('Khám phá tầm nhìn của DiVA', 'Explore DiVA’s vision')}
                     </button>
                   </>
                 )}
