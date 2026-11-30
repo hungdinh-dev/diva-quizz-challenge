@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { cn } from '@/lib/utils'
 import { ActionBuilder } from '@/components/quiz/ActionBuilder'
+import { ImageMatch } from '@/components/quiz/ImageMatch'
+import { isVisionImageMatch, visionMatchSymbols } from '@/data/questionEnglish'
 import { useI18n } from '@/lib/i18n'
 import type { SafeQuestion, Stage } from '@/types/quiz'
 
@@ -51,6 +53,7 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
   const [isIdleLong, setIsIdleLong] = useState(false)
   const [justChanged, setJustChanged] = useState(false)
   const graded = Boolean(correctKeys)
+  const imageMatch = question.question_type === 'IMAGE_MATCH'
 
   // Reset idle timer when switching to a new question
   useEffect(() => {
@@ -68,7 +71,7 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
     return () => window.clearTimeout(timer)
   }, [changeCount])
 
-  const isAnswered = selectedKeys.length > 0
+  const isAnswered = imageMatch ? selectedKeys.filter(Boolean).length === question.media_urls_json?.length : selectedKeys.length > 0
   const stageIdlePool = IDLE_POSES_BY_STAGE[question.stage] || ['pointing']
   const baseIdlePose = stageIdlePool[questionIndex % stageIdlePool.length]
   const answeredPose = ANSWERED_POSES[questionIndex % ANSWERED_POSES.length]
@@ -132,8 +135,8 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
 
   const isImageQuestion = artworkButtons || (question.question_type === 'IMAGE_CHOICE' && question.options_json.some((o) => Boolean(o.imageUrl)))
   const instruction =
-    question.question_type === 'ACTION_BUILDER'
-      ? null // ActionBuilder shows its own instruction
+    question.question_type === 'ACTION_BUILDER' || imageMatch
+      ? null
       : question.question_type === 'MULTI_FILL_BLANK'
         ? t('Chọn ' + blankCount + ' từ bên dưới để điền vào chỗ trống', 'Pick ' + blankCount + ' words below to fill the blanks')
         : isImageQuestion
@@ -196,7 +199,7 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
         )}
 
         {/* Media preview for SPOT_DIFFERENCE or attached images */}
-        {question.media_urls_json && question.media_urls_json.length > 0 && (
+        {!imageMatch && question.media_urls_json && question.media_urls_json.length > 0 && (
           <div className="mt-4 rounded-2xl border-2 border-diva-ink bg-white p-3">
             {question.question_type === 'SPOT_DIFFERENCE' && question.media_urls_json.length >= 2 ? (
               <div>
@@ -240,7 +243,17 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
 
         <fieldset disabled={disabled} className="min-w-0">
           <legend className="sr-only">{t('Các lựa chọn', 'Options')}</legend>
-          {question.question_type === 'ACTION_BUILDER' ? (
+          {imageMatch ? (
+            <ImageMatch
+              images={question.media_urls_json ?? []}
+              imageLabels={isVisionImageMatch(question) ? visionMatchSymbols : undefined}
+              options={question.options_json}
+              selectedKeys={selectedKeys}
+              correctKeys={correctKeys}
+              disabled={disabled}
+              onSelect={onSelect}
+            />
+          ) : question.question_type === 'ACTION_BUILDER' ? (
             <ActionBuilder
               key={question.question_code}
               options={question.options_json}

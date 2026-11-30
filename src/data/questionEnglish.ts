@@ -18,15 +18,40 @@ const questions: Record<string, { prompt: string; options: string[] }> = {
   'V2035-15': { prompt: 'Which actions help MMV become “the trusted choice for the future”?', options: ['Care only about your own department', 'Collaborate', 'Maintain quality', 'Wait for instructions', 'Make improvements', 'Compete internally', 'Build a good work environment', 'Avoid change'] },
 }
 
+const imageMatchEnglish = {
+  prompt: 'Match each symbol to its description.',
+  options: [
+    'Forecast management · Autonomy · Synergy',
+    'Process digitization · Data operations · Digital talent',
+    'Sustainable development · Factory strategy · Hybrid intelligence',
+    'Nurture · Pride · Creativity',
+  ],
+}
+
+export function isVisionImageMatch(question: { question_code: string; options_json: QuestionOption[] }) {
+  return question.question_code === 'V2035-03' && question.options_json.some((option) => option.key.startsWith('match-'))
+}
+
+export const visionMatchSymbols = ['DX', 'FX', 'GX', 'BX']
+
+export function questionAnswerLabels(question: { question_code: string; options_json: QuestionOption[] }, keys: string[]) {
+  const symbols = isVisionImageMatch(question) ? visionMatchSymbols : undefined
+  return keys.map((key, index) => {
+    const text = question.options_json.find((option) => option.key === key)?.text ?? key
+    return symbols?.[index] ? symbols[index] + ' → ' + text : text
+  })
+}
+
 export function localizeQuestion<T extends { question_code: string; prompt_text: string; options_json: QuestionOption[] }>(question: T, locale: 'vi' | 'en'): T {
-  const text = locale === 'en' ? questions[question.question_code] : undefined
+  const imageMatch = isVisionImageMatch(question)
+  const text = locale === 'en' ? (imageMatch ? imageMatchEnglish : questions[question.question_code]) : undefined
   if (!text) return question
   return {
     ...question,
     prompt_text: text.prompt,
     options_json: question.options_json.map((option) => {
       const ordinal = option.key.match(/-L(\d+)$/)
-      const index = ordinal ? Number(ordinal[1]) - 1 : option.key.charCodeAt(0) - 65
+      const index = imageMatch ? Number(option.key.slice('match-'.length)) - 1 : ordinal ? Number(ordinal[1]) - 1 : option.key.charCodeAt(0) - 65
       return { ...option, text: text.options[index] ?? option.text }
     }),
   }

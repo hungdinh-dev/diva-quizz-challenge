@@ -9,7 +9,7 @@ import { QuestionRenderer } from '@/components/quiz/QuestionRenderer'
 import { ResultReview } from '@/components/quiz/ResultReview'
 import { LanguageToggle, useI18n } from '@/lib/i18n'
 import { useQuizAudio } from '@/components/quiz/useQuizAudio'
-import { localizeQuestion } from '@/data/questionEnglish'
+import { isVisionImageMatch, localizeQuestion, questionAnswerLabels } from '@/data/questionEnglish'
 import { ActionTracker } from '@/services/actionTracker'
 import { getActiveSession, quizService } from '@/services/quizService'
 import type { Campaign, QuizReviewItem, SafeQuestion, Stage, SubmitQuizResponse, UserProfile } from '@/types/quiz'
@@ -562,23 +562,36 @@ export const QuizPage: React.FC = () => {
 
   // ==================== PLAYING ====================
   const graded = feedback[currentQuestion.question_code]
-  const shownQuestion = localizeQuestion(currentQuestion, locale)
+  const legacyImageChoice = isVisionImageMatch(currentQuestion) && graded && !isVisionImageMatch(graded)
+  const shownQuestion = localizeQuestion<SafeQuestion>(legacyImageChoice ? {
+    ...currentQuestion,
+    question_type: 'IMAGE_CHOICE',
+    prompt_text: graded.prompt_text,
+    options_json: graded.options_json,
+    media_urls_json: [],
+  } : currentQuestion, locale)
   const currentSelected = graded?.user_answer ?? answers[currentQuestion.question_code] ?? []
-  const required = currentQuestion.question_type === 'ACTION_BUILDER'
-    ? currentQuestion.options_json[0]?.selectionLimit ?? 1
-    : 1
-  const canProceed = Boolean(graded) || currentSelected.length === required
-  const correctLabels = graded?.correct_answer.map((key) => shownQuestion.options_json.find((option) => option.key === key)?.text ?? key)
+  const imageMatch = shownQuestion.question_type === 'IMAGE_MATCH'
+  const required = imageMatch
+    ? shownQuestion.media_urls_json?.length ?? 0
+    : shownQuestion.question_type === 'ACTION_BUILDER' ? shownQuestion.options_json[0]?.selectionLimit ?? 1 : 1
+  const selectedCount = imageMatch
+    ? currentSelected.filter((key) => shownQuestion.options_json.some((option) => option.key === key)).length
+    : currentSelected.length
+  const canProceed = Boolean(graded) || (required > 0 && selectedCount === required)
+  const correctLabels = graded && questionAnswerLabels(shownQuestion, graded.correct_answer)
   const isLast = currentIndex === questions.length - 1
   const nextStageChanges = !isLast && questions[currentIndex + 1]?.stage !== stage
 
   const hint = graded
     ? (graded.is_correct ? t('Tuyệt vời! Tiếp tục nào.', 'Great job! Let’s keep going.') : t('Không sao, xem đáp án rồi đi tiếp nhé.', 'No worries — check the answer and move on.'))
-    : currentQuestion.question_type === 'ACTION_BUILDER'
-      ? t('Đã chọn ' + currentSelected.length + '/' + required + ' hành động', currentSelected.length + '/' + required + ' actions selected')
-      : currentSelected.length
-        ? t('Bấm “Xác nhận” để kiểm tra', 'Press “Check answer” to continue')
-        : t('Chọn 1 đáp án', 'Choose one answer')
+    : imageMatch
+      ? t('Đã nối ' + selectedCount + '/' + required + ' cặp', selectedCount + '/' + required + ' pairs matched')
+      : shownQuestion.question_type === 'ACTION_BUILDER'
+        ? t('Đã chọn ' + selectedCount + '/' + required + ' hành động', selectedCount + '/' + required + ' actions selected')
+        : currentSelected.length
+          ? t('Bấm “Xác nhận” để kiểm tra', 'Press “Check answer” to continue')
+          : t('Chọn 1 đáp án', 'Choose one answer')
 
   let segIndex = -1
   return (

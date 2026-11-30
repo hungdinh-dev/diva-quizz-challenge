@@ -226,6 +226,7 @@ export const AdminQuestionsTab: React.FC<AdminQuestionsTabProps> = ({
                       <SelectContent>
                         <SelectItem value="SINGLE_CHOICE">SINGLE_CHOICE</SelectItem>
                         <SelectItem value="IMAGE_CHOICE">IMAGE_CHOICE</SelectItem>
+                        <SelectItem value="IMAGE_MATCH">IMAGE_MATCH</SelectItem>
                         <SelectItem value="MULTI_FILL_BLANK">MULTI_FILL_BLANK</SelectItem>
                         <SelectItem value="TRUE_FALSE">TRUE_FALSE</SelectItem>
                         <SelectItem value="SPOT_DIFFERENCE">SPOT_DIFFERENCE</SelectItem>

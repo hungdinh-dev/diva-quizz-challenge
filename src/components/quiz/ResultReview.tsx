@@ -3,7 +3,7 @@ import { Check, CheckCircle2, ChevronDown, Clock, Home, X, XCircle } from 'lucid
 import { DivaMascot } from '@/components/diva/DivaMascot'
 import type { Stage, SubmitQuizResponse } from '@/types/quiz'
 import { useI18n } from '@/lib/i18n'
-import { localizeQuestion } from '@/data/questionEnglish'
+import { localizeQuestion, questionAnswerLabels } from '@/data/questionEnglish'
 
 interface ResultReviewProps {
   result: SubmitQuizResponse
@@ -54,7 +54,6 @@ export const ResultReview: React.FC<ResultReviewProps> = ({
     ? minutes + ' phút ' + String(seconds).padStart(2, '0') + ' giây'
     : minutes + ' min ' + String(seconds).padStart(2, '0') + ' sec'
 
-  const optionLabel = (options: { key: string; text: string }[], key: string) => options.find((o) => o.key === key)?.text ?? key
 
   return (
     <main className="dv-result">
@@ -148,13 +147,13 @@ export const ResultReview: React.FC<ResultReviewProps> = ({
                     <p className="flex items-start gap-2">
                       {item.is_correct ? <Check className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--dv-ok)]" strokeWidth={3} /> : <X className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--dv-bad)]" strokeWidth={3} />}
                       <span><span className="font-bold text-[color:var(--dv-ink-soft)]">{t('Bạn chọn', 'Your answer')}: </span>
-                        <span className="font-semibold">{item.user_answer.length ? item.user_answer.map((k) => optionLabel(item.options_json, k)).join(' · ') : t('(Chưa chọn)', '(No answer)')}</span></span>
+                        <span className="font-semibold">{item.user_answer.length ? questionAnswerLabels(item, item.user_answer).join(' · ') : t('(Chưa chọn)', '(No answer)')}</span></span>
                     </p>
                     {!item.is_correct && (
                       <p className="flex items-start gap-2">
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--dv-ok)]" strokeWidth={3} />
                         <span><span className="font-bold text-[color:var(--dv-ink-soft)]">{t('Đáp án đúng', 'Correct answer')}: </span>
-                          <span className="font-semibold text-[color:var(--dv-ok)]">{item.correct_answer.map((k) => optionLabel(item.options_json, k)).join(' · ')}</span></span>
+                          <span className="font-semibold text-[color:var(--dv-ok)]">{questionAnswerLabels(item, item.correct_answer).join(' · ')}</span></span>
                       </p>
                     )}
                   </div>

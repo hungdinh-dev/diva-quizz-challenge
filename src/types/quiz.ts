@@ -4,6 +4,7 @@ export type Stage = 'LOOK' | 'THINK' | 'CONNECT'
 export type QuestionType =
   | 'SINGLE_CHOICE'
   | 'IMAGE_CHOICE'
+  | 'IMAGE_MATCH'
   | 'MULTI_FILL_BLANK'
   | 'TRUE_FALSE'
   | 'SPOT_DIFFERENCE'

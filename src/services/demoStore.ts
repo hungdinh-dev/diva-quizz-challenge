@@ -282,6 +282,9 @@ export function loadDemoDb(): DemoDatabase {
     db.questions = visionQuestions.map((question) => {
       const saved = existing.get(question.question_code)
       if (!saved) return question
+      if (saved.question_code === 'V2035-03' && saved.question_type === 'IMAGE_CHOICE') {
+        return { ...saved, ...question }
+      }
       if (saved.question_code === 'V2035-09') {
         return {
           ...saved,

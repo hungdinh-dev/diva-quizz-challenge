@@ -21,13 +21,15 @@
   - Cho phép Admin/HR/Reviewer đăng nhập Supabase Auth hoặc chuyển đổi nhanh các Role ở chế độ Demo Local (mã mở khóa mặc định: `DIVA2035`).
 
 ## Chạy thử ngay trên máy (Local Demo Mode)
-Chạy Vite ở chế độ phát triển với hai biến Supabase để trống để thử 15 câu hỏi bằng dữ liệu mẫu.
+Chạy chế độ demo để thử 15 câu hỏi bằng dữ liệu mẫu. Chế độ này dùng dữ liệu trên máy ngay cả khi `.env` có cấu hình Supabase.
 ```bash
 npm install
 npm run dev
 ```
 - Trang làm Quiz: `http://localhost:5173/` (mã NV thử: `MMV0101`, `MMV0102`, `MMV0201`)
 - Cổng Đăng nhập Bí mật: `http://localhost:5173/secret-login` (mã mở khóa: `DIVA2035`)
+
+Dùng `npm run dev:supabase` để chạy với cấu hình Supabase trong `.env`.
 
 ## Kết nối Supabase (Production)
 1. Tạo project miễn phí trên [Supabase](https://supabase.com).

@@ -74,32 +74,45 @@
     "source_set": "Bo_A",
     "stage": "LOOK",
     "concept": "Look",
-    "question_type": "IMAGE_CHOICE",
-    "prompt_text": "Trong ba hình biểu tượng DX, FX và GX, hình nào đại diện cho chuyển đổi kỹ thuật số?",
+    "question_type": "IMAGE_MATCH",
+    "prompt_text": "Nối mỗi biểu tượng với hình mô tả phù hợp.",
     "options_json": [
       {
-        "key": "A",
-        "text": "Hình FX",
-        "imageUrl": "/assets/vision2035/3.B.webp"
+        "key": "match-1",
+        "text": "Quản lí dự báo · Tự chủ · Đồng lực",
+        "imageUrl": "/assets/vision2035/match-03/label-1.png"
       },
       {
-        "key": "B",
-        "text": "Hình DX",
-        "imageUrl": "/assets/vision2035/3.A.webp"
+        "key": "match-2",
+        "text": "Số hóa quy trình · Vận hành dữ liệu · Tài năng số",
+        "imageUrl": "/assets/vision2035/match-03/label-2.png"
       },
       {
-        "key": "C",
-        "text": "Hình GX",
-        "imageUrl": "/assets/vision2035/3.C.webp"
+        "key": "match-3",
+        "text": "Phát triển bền vững · Chiến lược nhà máy · Thông minh lai",
+        "imageUrl": "/assets/vision2035/match-03/label-3.png"
+      },
+      {
+        "key": "match-4",
+        "text": "Nuôi dưỡng · Tự hào · Sáng tạo",
+        "imageUrl": "/assets/vision2035/match-03/label-4.png"
       }
     ],
     "correct_answer_json": {
       "keys": [
-        "B"
+        "match-2",
+        "match-4",
+        "match-1",
+        "match-3"
       ]
     },
-    "explanation": "Đáp án đúng là “Hình DX”.",
-    "media_urls_json": [],
+    "explanation": "Đáp án được xếp theo thứ tự biểu tượng DX, FX, GX và BX.",
+    "media_urls_json": [
+      "/assets/vision2035/match-03/item-1.png",
+      "/assets/vision2035/match-03/item-2.png",
+      "/assets/vision2035/match-03/item-3.png",
+      "/assets/vision2035/match-03/item-4.png"
+    ],
     "shuffle_options": false,
     "mascot_pose": "explore",
     "review_status": "Da_duyet"
