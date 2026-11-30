@@ -282,8 +282,11 @@ export function loadDemoDb(): DemoDatabase {
     db.questions = visionQuestions.map((question) => {
       const saved = existing.get(question.question_code)
       if (!saved) return question
-      if (saved.question_code === 'V2035-03' && saved.question_type === 'IMAGE_CHOICE') {
-        return { ...saved, ...question }
+      if (saved.question_code === 'V2035-03') {
+        if (saved.question_type === 'IMAGE_CHOICE') return { ...saved, ...question }
+        if (saved.prompt_text === 'Nối mỗi biểu tượng với hình mô tả phù hợp.') {
+          return { ...saved, prompt_text: question.prompt_text }
+        }
       }
       if (saved.question_code === 'V2035-09') {
         return {

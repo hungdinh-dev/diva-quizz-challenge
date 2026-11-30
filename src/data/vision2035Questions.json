@@ -75,7 +75,7 @@
     "stage": "LOOK",
     "concept": "Look",
     "question_type": "IMAGE_MATCH",
-    "prompt_text": "Nối mỗi biểu tượng với hình mô tả phù hợp.",
+    "prompt_text": "Nối mỗi biểu tượng chiến lược với nội dung mục tiêu hướng đến",
     "options_json": [
       {
         "key": "match-1",

@@ -19,7 +19,7 @@ const questions: Record<string, { prompt: string; options: string[] }> = {
 }
 
 const imageMatchEnglish = {
-  prompt: 'Match each symbol to its description.',
+  prompt: 'Match each strategy symbol to the objective it supports.',
   options: [
     'Forecast management · Autonomy · Synergy',
     'Process digitization · Data operations · Digital talent',
